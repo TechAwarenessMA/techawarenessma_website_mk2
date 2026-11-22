@@ -59,8 +59,7 @@ export default {
     }
 
     const apiKey = process.env.RESEND_API_KEY;
-    const sender = process.env.INTERNSHIP_FROM_EMAIL;
-    if (!apiKey || !sender) {
+    if (!apiKey) {
       return Response.json({ error: 'Email delivery is unavailable.' }, { status: 503 });
     }
 
@@ -72,7 +71,7 @@ export default {
           'Content-Type': 'application/json',
         },
         body: JSON.stringify({
-          from: sender,
+          from: 'contact@techawarenessma.com',
           to: ['contact@techawarenessma.com'],
           reply_to: email,
           subject: `Internship Form -- ${firstName} ${lastName}`,
