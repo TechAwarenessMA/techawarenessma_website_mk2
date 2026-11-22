@@ -4,6 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script src="./support.js"></script>
+  <link rel="stylesheet" href="internship.css">
+  <script src="internship.js" defer></script>
 </head>
 <body>
 <x-dc>
@@ -19,41 +21,134 @@
     ::selection{background:#FAC206;color:#181818;}
     :focus-visible{outline:2px solid #0B7DA8;outline-offset:2px;}
   </style>
+<link rel="stylesheet" href="get-involved.css">
 </helmet>
 
-<div style="min-width:1100px">
-<dc-import name="SiteNav" active="involved" hint-size="100%,84px"></dc-import>
-
-<header style="padding:56px 56px 72px;max-width:1400px;margin:0 auto">
-  <div style="color:#D22B42;font-size:0.75rem;font-weight:700;letter-spacing:0.18em;text-transform:uppercase;margin-bottom:20px">Get Involved</div>
-  <h1 style="font-size:clamp(3.5rem,7.5vw,6.875rem);font-weight:800;line-height:0.95;letter-spacing:-0.02em;text-transform:uppercase;margin:0 0 28px;color:#181818">Pick up<br><span style="margin-left:0.9em;color:#D22B42">a driver.</span></h1>
-  <p style="font-size:1.125rem;line-height:1.65;max-width:580px;margin:0">Volunteer with Tech Awareness or apply for our internship.</p>
-  <a href="#volunteering" style="display:inline-block;margin-top:24px;color:#181818;font-weight:700;text-decoration:underline;text-underline-offset:4px" style-hover="color:#D22B42">Explore volunteering</a>
-</header>
-
-<section id="volunteering" aria-labelledby="volunteering-heading" style="scroll-margin-top:100px;padding:0 56px 96px;max-width:1400px;margin:0 auto">
-  <div style="background:#181818;color:#F8F3F1;border-radius:24px;padding:48px;display:flex;align-items:center;justify-content:space-between;gap:40px;flex-wrap:wrap">
-    <div>
-      <h2 id="volunteering-heading" style="font-size:2rem;font-weight:800;text-transform:uppercase;letter-spacing:-0.01em;margin:0 0 12px">General volunteering<span style="color:#D22B42">.</span></h2>
-      <p style="font-size:0.938rem;line-height:1.65;margin:0 0 10px;opacity:0.8;max-width:520px">Email us your town and what you want to do. A human writes back — usually the same day.</p>
-    </div>
-    <a href="mailto:contact@techawarenessma.com?subject=Volunteering" style="background:#F8F3F1;color:#181818;padding:18px 36px;border-radius:999px;font-size:1rem;font-weight:700;white-space:nowrap" style-hover="background:#FAC206;color:#181818">contact@techawarenessma.com →</a>
+<div class="involved-shell">
+  <div class="involved-nav">
+    <dc-import name="SiteNav" active="involved" hint-size="100%,84px"></dc-import>
   </div>
-</section>
+  <main class="involved-page">
+    <header class="involved-hero">
+      <div class="involved-hero-copy">
+        <p class="involved-kicker">Get Involved</p>
+        <h1>Pick up<br>a driver.</h1>
+        <p>Volunteer with Tech Awareness or apply for our internship.</p>
+        <a class="involved-button involved-button-light" href="#volunteering">Explore volunteering</a>
+        <a class="involved-button involved-button-light" href="#internship">Explore the internship</a>
+      </div>
+      <img class="involved-workshop" src="uploads/get-involved-workshop.webp" width="1440" height="960" fetchpriority="high"
+        alt="Hands lift a phone screen beside a precision screwdriver and repair toolkit at a Tech Awareness workshop">
+    </header>
 
-<section id="internship" aria-labelledby="internship-heading" style="scroll-margin-top:100px;background:#fff;padding:64px 56px">
-  <div style="max-width:1288px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:48px;align-items:center">
-    <div style="max-width:700px">
-      <h2 id="internship-heading" style="font-size:clamp(2.25rem,4.5vw,3.5rem);font-weight:800;line-height:1;letter-spacing:-0.02em;text-transform:uppercase;margin:0 0 16px;color:#181818">Internship<span style="color:#D22B42">.</span></h2>
-      <p style="font-size:1.063rem;line-height:1.65;margin:0">Take on a project that supports Tech Awareness programs. Work toward a defined deliverable with guidance and feedback from a mentor.</p>
+    <div class="internship-content">
+    <section id="internship" class="hero" aria-labelledby="internship-heading">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow">Tech Awareness Internship</p>
+          <h2 id="internship-heading" class="hero-title">Build something our community can use.</h2>
+          <p class="hero-description">Take a Tech Awareness project from brief to handoff. You’ll work with a mentor and create a resource that supports our community programs.</p>
+          <p class="deadline">Application deadline <time datetime="2026-12-31">December 31, 2026</time></p>
+          <a class="button" href="#application">Start your application <span aria-hidden="true">↓</span></a>
+        </div>
+        <img class="hero-image" src="uploads/DSC_5431.jpeg" alt="Participants working together with repair toolkits at a Tech Awareness workshop">
+      </div>
+    </section>
+
+    <section class="container overview" aria-labelledby="project-heading">
+      <div>
+        <p class="eyebrow">The experience</p>
+        <h2 id="project-heading">A project you can take from start to finish.</h2>
+      </div>
+      <div class="overview-details">
+        <p>You and your mentor will agree on the scope and what you’ll deliver. You’ll check in as the work progresses, get feedback on a draft, and revise it before handing it off.</p>
+        <h3>Projects could include</h3>
+        <ul>
+          <li>Drafting a chapter launch kit</li>
+          <li>Preparing materials for a webinar</li>
+          <li>Improving a workshop handout</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="application" class="application" aria-labelledby="application-heading">
+      <div class="container application-grid">
+        <aside class="application-guide">
+          <p class="eyebrow">Apply</p>
+          <h2 id="application-heading">Internship application</h2>
+          <p>Tell us what you’d like to contribute. We’ll review your interests and experience as we match applicants to projects.</p>
+          <div class="prepare">
+            <h3>Before you start</h3>
+            <ul>
+              <li>Have your résumé ready as a PDF, up to 3 MB.</li>
+              <li>Consider a skill you’d like to use or develop.</li>
+            </ul>
+          </div>
+          <p class="questions">Questions about applying? <a href="mailto:contact@techawarenessma.com">Contact our team</a>.</p>
+        </aside>
+
+        <form id="internship-form" action="/api/internship" method="post" enctype="multipart/form-data" aria-labelledby="form-title">
+          <div class="form-heading">
+            <h3 id="form-title">Your application</h3>
+            <p>All fields are required unless marked optional.</p>
+          </div>
+          <fieldset>
+            <legend>Contact information</legend>
+            <div class="names">
+              <div class="field">
+                <label for="first-name">First name</label>
+                <input id="first-name" name="firstName" autocomplete="given-name" maxlength="120" required="required">
+              </div>
+              <div class="field">
+                <label for="last-name">Last name</label>
+                <input id="last-name" name="lastName" autocomplete="family-name" maxlength="120" required="required">
+              </div>
+            </div>
+            <div class="field">
+              <label for="email">Email address</label>
+              <input id="email" name="email" type="email" autocomplete="email" maxlength="254" required="required">
+            </div>
+          </fieldset>
+          <fieldset>
+            <legend>Experience and interests</legend>
+            <div class="field">
+              <label for="resume">Résumé</label>
+              <p id="resume-help" class="hint">PDF only, up to 3 MB.</p>
+              <input id="resume" name="resume" type="file" accept=".pdf,application/pdf" aria-describedby="resume-help" required="required">
+            </div>
+            <div class="field">
+              <label for="portfolio">Portfolio or LinkedIn URL <span class="optional">(optional)</span></label>
+              <input id="portfolio" name="portfolio" type="url" autocomplete="url" maxlength="500" placeholder="https://">
+            </div>
+            <div class="field">
+              <label for="interest">Why Tech Awareness Association?</label>
+              <p id="interest-help" class="hint">Tell us what draws you to our work and how you’d like to contribute.</p>
+              <textarea id="interest" name="interest" rows="4" maxlength="2000" aria-describedby="interest-help" required="required"></textarea>
+            </div>
+          </fieldset>
+          <button class="button" type="submit" disabled="disabled">Submit application</button>
+          <p id="internship-status" role="status"></p>
+          <noscript>Enable JavaScript to submit your application.</noscript>
+        </form>
+      </div>
+    </section>
     </div>
-    <a href="Internship.html" style="background:#FAC206;color:#181818;padding:16px 30px;border-radius:999px;font-weight:700" style-hover="background:#181818;color:#fff">Explore the internship →</a>
-  </div>
-</section>
 
-<dc-import name="SiteFooter" hint-size="100%,640px"></dc-import>
+
+    <div class="involved-opportunities">
+      <section class="involved-opportunity" id="volunteering" aria-labelledby="volunteering-heading">
+        <h2 id="volunteering-heading">General volunteering.</h2>
+        <p>Expect a response back within 5 business days</p>
+        <a class="involved-button involved-button-outline" href="mailto:contact@techawarenessma.com?subject=Volunteering">contact@techawarenessma.com →</a>
+      </section>
+
+    </div>
+  </main>
+  <div class="involved-footer">
+    <dc-import name="SiteFooter" hint-size="100%,640px"></dc-import>
+  </div>
 </div>
-</x-dc>
+
 <script type="text/x-dc" data-dc-script data-props="{}">
 class Component extends DCLogic {
   renderVals() {

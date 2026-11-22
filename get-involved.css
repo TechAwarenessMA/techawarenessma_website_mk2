@@ -1,0 +1,171 @@
+.involved-shell {
+  --involved-paper: #f8f3f1;
+  --involved-ink: #181818;
+  --involved-text: #2c3e50;
+  --involved-red: #d22b42;
+  --involved-yellow: #fac206;
+  --involved-line: color-mix(in srgb, var(--involved-text) 25%, var(--involved-paper));
+  --involved-gutter: clamp(1rem, 5vw, 3.5rem);
+}
+
+.involved-shell *, .involved-shell *::before, .involved-shell *::after {
+  box-sizing: border-box;
+}
+
+.involved-page {
+  width: min(100% - 2 * var(--involved-gutter), 80.5rem);
+  margin: clamp(1rem, 3.2vw, 3rem) auto clamp(3rem, 7vw, 6rem);
+}
+
+.involved-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 0.86fr) minmax(0, 1fr);
+  overflow: hidden;
+  border-radius: 1.5rem;
+  background: #efe7e1;
+  color: var(--involved-ink);
+}
+
+.involved-hero-copy {
+  display: grid;
+  align-content: center;
+  justify-items: start;
+  gap: clamp(0.9rem, 2vw, 1.5rem);
+  padding: clamp(1.5rem, 4vw, 4.5rem);
+}
+
+.involved-kicker {
+  margin: 0;
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+
+.involved-hero h1 {
+  margin: 0;
+  font-size: clamp(3rem, 7vw, 6.7rem);
+  font-weight: 800;
+  line-height: 0.94;
+  letter-spacing: -0.055em;
+  text-transform: uppercase;
+}
+
+.involved-hero-copy > p:not(.involved-kicker) {
+  max-width: 33ch;
+  margin: 0;
+  font-size: clamp(1rem, 1.6vw, 1.135rem);
+  line-height: 1.55;
+}
+
+.involved-workshop {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 27rem;
+  object-fit: cover;
+  object-position: 52% 62%;
+}
+
+.involved-opportunities {
+  margin-top: clamp(2.5rem, 6vw, 5.5rem);
+  border-block: 1px solid var(--involved-line);
+}
+
+.involved-opportunity {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.15fr) auto;
+  align-items: center;
+  gap: clamp(1rem, 4vw, 4rem);
+  padding-block: clamp(1.5rem, 3.4vw, 3rem);
+  scroll-margin-top: 1rem;
+}
+
+.involved-opportunity + .involved-opportunity { border-top: 1px solid var(--involved-line); }
+
+.involved-opportunity h2 {
+  margin: 0;
+  color: var(--involved-ink);
+  font-size: clamp(1.5rem, 3vw, 2.5rem);
+  font-weight: 800;
+  letter-spacing: -0.045em;
+  line-height: 1.06;
+}
+
+.involved-opportunity p {
+  max-width: 48ch;
+  margin: 0;
+  color: var(--involved-text);
+  line-height: 1.65;
+}
+
+.involved-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  justify-self: start;
+  min-height: 3rem;
+  max-width: 100%;
+  padding: 0.65rem clamp(1rem, 2.25vw, 1.6rem);
+  border: 2px solid transparent;
+  border-radius: 999px;
+  color: var(--involved-ink);
+  font-size: 0.85rem;
+  font-weight: 700;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+
+.involved-button-light { background: var(--involved-paper); border-color: var(--involved-line); }
+.involved-button-outline { border-color: var(--involved-ink); }
+.involved-button-accent { background: var(--involved-yellow); }
+
+.involved-button:hover { background: var(--involved-ink); color: var(--involved-paper); }
+
+.involved-button:focus-visible {
+  outline: 3px solid var(--involved-ink);
+  outline-offset: 4px;
+}
+
+.involved-button-light:focus-visible { outline-color: var(--involved-ink); }
+
+@media (max-width: 62rem) {
+  .involved-nav nav {
+    display: grid !important;
+    grid-template-columns: 1fr auto;
+    gap: 0.75rem !important;
+    padding: 1rem var(--involved-gutter) !important;
+  }
+
+  .involved-nav nav > div {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    flex-wrap: wrap;
+    row-gap: 0.5rem !important;
+  }
+
+  .involved-nav nav > a:last-child { grid-column: 2; grid-row: 1; justify-self: end; }
+
+  .involved-opportunity { grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr); }
+  .involved-opportunity .involved-button { grid-column: 2; }
+
+  .involved-footer footer { padding-inline: var(--involved-gutter) !important; }
+
+  .involved-footer .site-footer-links {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+}
+
+@media (max-width: 42rem) {
+  .involved-hero { grid-template-columns: minmax(0, 1fr); }
+  .involved-hero h1 { font-size: clamp(2.75rem, 10vw, 4.5rem); }
+  .involved-workshop { min-height: 0; height: auto; aspect-ratio: 4 / 3; }
+  .involved-opportunity { grid-template-columns: minmax(0, 1fr); gap: 0.85rem; }
+  .involved-opportunity .involved-button { grid-column: 1; }
+}
+
+@media (max-width: 32rem) {
+  .involved-nav nav > div { gap: 0.5rem !important; font-size: 0.8rem !important; }
+  .involved-footer .site-footer-links {
+    grid-template-columns: minmax(0, 1fr) !important;
+    gap: 1.75rem !important;
+  }
+}

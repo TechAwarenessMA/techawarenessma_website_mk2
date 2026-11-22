@@ -3,129 +3,14 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Apply for a project-based internship with Tech Awareness Association and help create resources for our community programs.">
+  <meta http-equiv="refresh" content="1; url=GetInvolved.dc.html#internship">
+  <link rel="canonical" href="GetInvolved.dc.html#internship">
   <title>Internship | Tech Awareness Association</title>
-  <link rel="icon" href="uploads/Tech_Awareness_MA_Logo_New.png">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="internship.css">
-  <script src="internship.js" defer></script>
+  <script>
+    location.replace('GetInvolved.dc.html' + (location.hash === '#application' ? '#application' : '#internship'));
+  </script>
 </head>
 <body>
-  <a class="skip-link" href="#main">Skip to content</a>
-  <header class="site-header">
-    <nav class="container header-inner" aria-label="Site navigation">
-      <a class="brand" href="index.html">
-        <img src="uploads/Tech_Awareness_MA_Logo_New.png" alt="" width="40" height="40">
-        <span>Tech Awareness Association</span>
-      </a>
-      <a class="nav-link" href="GetInvolved.dc.html">Get Involved</a>
-    </nav>
-  </header>
-  <main id="main">
-    <section class="hero" aria-labelledby="page-title">
-      <div class="container hero-grid">
-        <div class="hero-copy">
-          <p class="eyebrow">Tech Awareness Internship</p>
-          <h1 id="page-title">Build something our community can use.</h1>
-          <p class="hero-description">Take a Tech Awareness project from brief to handoff. You’ll work with a mentor and create a resource that supports our community programs.</p>
-          <a class="button" href="#application">Start your application <span aria-hidden="true">↓</span></a>
-        </div>
-        <img class="hero-image" src="uploads/DSC_5431.jpeg" alt="Participants working together with repair toolkits at a Tech Awareness workshop">
-      </div>
-    </section>
-
-    <section class="container overview" aria-labelledby="project-heading">
-      <div>
-        <p class="eyebrow">The experience</p>
-        <h2 id="project-heading">A project you can take from start to finish.</h2>
-      </div>
-      <div class="overview-details">
-        <p>You and your mentor will agree on the scope and what you’ll deliver. You’ll check in as the work progresses, get feedback on a draft, and revise it before handing it off.</p>
-        <h3>Projects could include</h3>
-        <ul>
-          <li>Drafting a chapter launch kit</li>
-          <li>Preparing materials for a webinar</li>
-          <li>Improving a workshop handout</li>
-        </ul>
-      </div>
-    </section>
-
-    <section id="application" class="application" aria-labelledby="application-heading">
-      <div class="container application-grid">
-        <aside class="application-guide">
-          <p class="eyebrow">Apply</p>
-          <h2 id="application-heading">Internship application</h2>
-          <p>Tell us what you’d like to contribute. We’ll review your interests, experience, and availability as we match applicants to projects.</p>
-          <div class="prepare">
-            <h3>Before you start</h3>
-            <ul>
-              <li>Have your résumé ready as a PDF, up to 3 MB.</li>
-              <li>Know your typical weekly availability.</li>
-              <li>Consider a skill you’d like to use or develop.</li>
-            </ul>
-          </div>
-          <p class="questions">Questions about applying? <a href="mailto:contact@techawarenessma.com">Contact our team</a>.</p>
-        </aside>
-
-        <form id="internship-form" action="/api/internship" method="post" enctype="multipart/form-data" aria-labelledby="form-title">
-          <div class="form-heading">
-            <h3 id="form-title">Your application</h3>
-            <p>All fields are required unless marked optional.</p>
-          </div>
-          <fieldset>
-            <legend>Contact information</legend>
-            <div class="names">
-              <div class="field">
-                <label for="first-name">First name</label>
-                <input id="first-name" name="firstName" autocomplete="given-name" maxlength="120" required>
-              </div>
-              <div class="field">
-                <label for="last-name">Last name</label>
-                <input id="last-name" name="lastName" autocomplete="family-name" maxlength="120" required>
-              </div>
-            </div>
-            <div class="field">
-              <label for="email">Email address</label>
-              <input id="email" name="email" type="email" autocomplete="email" maxlength="254" required>
-            </div>
-          </fieldset>
-          <fieldset>
-            <legend>Experience and interests</legend>
-            <div class="field">
-              <label for="resume">Résumé</label>
-              <p id="resume-help" class="hint">PDF only, up to 3 MB.</p>
-              <input id="resume" name="resume" type="file" accept=".pdf,application/pdf" data-max-bytes="3000000" aria-describedby="resume-help" required>
-            </div>
-            <div class="field">
-              <label for="portfolio">Portfolio or LinkedIn URL <span class="optional">(optional)</span></label>
-              <input id="portfolio" name="portfolio" type="url" autocomplete="url" maxlength="500" placeholder="https://">
-            </div>
-            <div class="field">
-              <label for="availability">Weekly availability</label>
-              <p id="availability-help" class="hint">Include typical days and how many hours you can commit.</p>
-              <textarea id="availability" name="availability" rows="2" maxlength="500" aria-describedby="availability-help" required></textarea>
-            </div>
-            <div class="field">
-              <label for="interest">Why are you interested in this internship?</label>
-              <p id="interest-help" class="hint">Tell us what you’d like to work on or a skill you’d like to build.</p>
-              <textarea id="interest" name="interest" rows="4" maxlength="2000" aria-describedby="interest-help" required></textarea>
-            </div>
-          </fieldset>
-          <p class="privacy">We’ll use your application to assess project fit and contact you about the internship.</p>
-          <button class="button" type="submit" disabled>Submit application</button>
-          <p id="internship-status" role="status"></p>
-          <noscript>Enable JavaScript to submit your application.</noscript>
-        </form>
-      </div>
-    </section>
-  </main>
-  <footer class="site-footer">
-    <div class="container footer-inner">
-      <a class="brand" href="index.html">Tech Awareness Association</a>
-      <a href="Contact.dc.html">Contact</a>
-    </div>
-  </footer>
+  <p><a href="GetInvolved.dc.html#internship">View the Tech Awareness internship</a></p>
 </body>
 </html>

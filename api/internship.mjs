@@ -2,7 +2,6 @@ const fieldLimits = {
   firstName: 120,
   lastName: 120,
   email: 254,
-  availability: 500,
   interest: 2000,
 };
 const maxResumeBytes = 3_000_000;
@@ -39,7 +38,7 @@ export default {
       application[field] = value;
     }
 
-    const { firstName, lastName, email, availability, interest } = application;
+    const { firstName, lastName, email, interest } = application;
     if (/[\r\n]/.test(firstName + lastName) || !/^[^\s@]+@[^\s@]+$/.test(email)) {
       return Response.json({ error: 'Enter a valid name and email address.' }, { status: 400 });
     }
@@ -77,7 +76,7 @@ export default {
           to: ['contact@techawarenessma.com'],
           reply_to: email,
           subject: `Internship Form -- ${firstName} ${lastName}`,
-          text: `Name: ${firstName} ${lastName}\nEmail: ${email}${portfolio ? `\nPortfolio or LinkedIn: ${portfolio}` : ''}\n\nAvailability:\n${availability}\n\nWhy they’re interested:\n${interest}`,
+          text: `Name: ${firstName} ${lastName}\nEmail: ${email}${portfolio ? `\nPortfolio or LinkedIn: ${portfolio}` : ''}\n\nWhy Tech Awareness Association?\n${interest}`,
           attachments: [{ filename: 'resume.pdf', content: pdf.toString('base64') }],
         }),
         signal: AbortSignal.timeout(10000),
