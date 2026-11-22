@@ -5,6 +5,16 @@ const fieldLimits = {
   availability: 500,
   interest: 2000,
 };
+const maxResumeBytes = 3_000_000;
+
+function isWebUrl(value) {
+  try {
+    const { protocol, username, password } = new URL(value);
+    return ['https:', 'http:'].includes(protocol) && !username && !password;
+  } catch {
+    return false;
+  }
+}
 
 export default {
   async fetch(request) {
@@ -13,15 +23,16 @@ export default {
     }
 
     const contentType = request.headers.get('content-type')?.split(';')[0].trim().toLowerCase();
-    if (contentType !== 'application/json') {
-      return Response.json({ error: 'Expected a JSON application.' }, { status: 415 });
+    if (contentType !== 'multipart/form-data') {
+      return Response.json({ error: 'Expected an application with a PDF résumé.' }, { status: 415 });
     }
 
-    const input = await request.json().catch(() => null);
+    const input = await request.formData().catch(() => null);
     const application = {};
 
     for (const [field, limit] of Object.entries(fieldLimits)) {
-      const value = typeof input?.[field] === 'string' ? input[field].trim() : '';
+      const entry = input?.get(field);
+      const value = typeof entry === 'string' ? entry.trim() : '';
       if (!value || value.length > limit) {
         return Response.json({ error: 'Complete every field and stay within its length limit.' }, { status: 400 });
       }
@@ -31,6 +42,21 @@ export default {
     const { firstName, lastName, email, availability, interest } = application;
     if (/[\r\n]/.test(firstName + lastName) || !/^[^\s@]+@[^\s@]+$/.test(email)) {
       return Response.json({ error: 'Enter a valid name and email address.' }, { status: 400 });
+    }
+
+    const portfolioEntry = input.get('portfolio') ?? '';
+    const portfolio = typeof portfolioEntry === 'string' ? portfolioEntry.trim() : '';
+    if (typeof portfolioEntry !== 'string' || (portfolio && (portfolio.length > 500 || !isWebUrl(portfolio)))) {
+      return Response.json({ error: 'Enter a valid web address for your portfolio or LinkedIn, or leave it blank.' }, { status: 400 });
+    }
+
+    const resume = input.get('resume');
+    if (!(resume instanceof File) || !/\.pdf$/i.test(resume.name) || resume.size < 5 || resume.size > maxResumeBytes) {
+      return Response.json({ error: 'Upload a PDF résumé up to 3 MB.' }, { status: 400 });
+    }
+    const pdf = Buffer.from(await resume.arrayBuffer());
+    if (pdf.toString('ascii', 0, 5) !== '%PDF-') {
+      return Response.json({ error: 'Choose a valid PDF for your résumé.' }, { status: 400 });
     }
 
     const apiKey = process.env.RESEND_API_KEY;
@@ -51,7 +77,8 @@ export default {
           to: ['contact@techawarenessma.com'],
           reply_to: email,
           subject: `Internship Form -- ${firstName} ${lastName}`,
-          text: `Name: ${firstName} ${lastName}\nEmail: ${email}\n\nAvailability:\n${availability}\n\nWhy they’re interested:\n${interest}`,
+          text: `Name: ${firstName} ${lastName}\nEmail: ${email}${portfolio ? `\nPortfolio or LinkedIn: ${portfolio}` : ''}\n\nAvailability:\n${availability}\n\nWhy they’re interested:\n${interest}`,
+          attachments: [{ filename: 'resume.pdf', content: pdf.toString('base64') }],
         }),
         signal: AbortSignal.timeout(10000),
       });

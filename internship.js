@@ -1,20 +1,30 @@
+const form = document.querySelector('#internship-form');
+const submitButton = form.querySelector('button[type="submit"]');
+const submissionStatus = form.querySelector('#internship-status');
+const resume = form.elements.resume;
+
+resume.addEventListener('change', () => {
+  const file = resume.files[0];
+  let error = '';
+  if (file && !/\.pdf$/i.test(file.name)) error = 'Choose a PDF résumé.';
+  if (file && file.size > Number(resume.dataset.maxBytes)) error = 'Choose a PDF no larger than 3 MB.';
+  resume.setCustomValidity(error);
+  if (error) resume.reportValidity();
+});
+
 async function submitInternshipApplication(event) {
   event.preventDefault();
-  const internshipForm = event.currentTarget;
-  const submitButton = internshipForm.querySelector('button[type="submit"]');
-  const submissionStatus = internshipForm.querySelector('#internship-status');
   if (submitButton.disabled) return;
 
-  const application = Object.fromEntries(new FormData(internshipForm));
+  const application = new FormData(form);
   submitButton.disabled = true;
   submissionStatus.removeAttribute('data-error');
   submissionStatus.textContent = 'Sending your application…';
 
   try {
-    const response = await fetch(internshipForm.action, {
+    const response = await fetch(form.action, {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(application),
+      body: application,
     });
 
     const result = await response.json().catch(() => null);
@@ -26,7 +36,7 @@ async function submitInternshipApplication(event) {
       return;
     }
 
-    internshipForm.reset();
+    form.reset();
     submissionStatus.textContent = 'Thanks! Your internship application was sent.';
   } catch {
     submissionStatus.setAttribute('data-error', '');
@@ -36,19 +46,5 @@ async function submitInternshipApplication(event) {
   }
 }
 
-function initializeInternshipForm() {
-  // The site renderer replaces the source HTML with the interactive page.
-  const form = document.querySelector('#dc-root #internship-form');
-  if (!form) return;
-
-  internshipRenderObserver.disconnect();
-  // Restore accessible names after the renderer converts hyphenated attributes.
-  form.closest('#internship').setAttribute('aria-labelledby', 'internship-heading');
-  form.setAttribute('aria-labelledby', 'internship-form-heading');
-  form.addEventListener('submit', submitInternshipApplication);
-  form.querySelector('button[type="submit"]').disabled = false;
-}
-
-const internshipRenderObserver = new MutationObserver(initializeInternshipForm);
-internshipRenderObserver.observe(document.body, { childList: true, subtree: true });
-initializeInternshipForm();
+form.addEventListener('submit', submitInternshipApplication);
+submitButton.disabled = false;
