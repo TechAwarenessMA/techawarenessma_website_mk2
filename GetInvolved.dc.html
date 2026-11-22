@@ -4,6 +4,22 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script src="./support.js"></script>
+  <script src="./internship.js" defer></script>
+  <style>
+    #internship { scroll-margin-top:100px; }
+    .internship-layout { display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:64px;max-width:1288px;margin:0 auto;align-items:start; }
+    #internship-form { display:grid;gap:16px;background:#F8F3F1;padding:32px;border-radius:20px; }
+    .internship-names { display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px; }
+    #internship-form label { display:grid;gap:6px;font-weight:600; }
+    #internship-form input, #internship-form textarea { width:100%;box-sizing:border-box;border:1px solid #6B6864;border-radius:8px;padding:10px 12px;background:#fff;color:#181818;font:inherit;font-weight:400; }
+    #internship-form textarea { resize:vertical; }
+    #internship-form :focus-visible { outline:3px solid #2C3E50;outline-offset:3px; }
+    #internship-form button { justify-self:start;border:0;border-radius:999px;padding:14px 26px;background:#FAC206;color:#181818;font:inherit;font-weight:700;cursor:pointer; }
+    #internship-form button:hover:not(:disabled) { background:#181818;color:#fff; }
+    #internship-form button:disabled { opacity:.65;cursor:default; }
+    #internship-status { margin:0;min-height:1.5em; }
+    #internship-status[data-error] { color:#9F2032; }
+  </style>
 </head>
 <body>
 <x-dc>
@@ -27,8 +43,33 @@
 <header style="padding:56px 56px 72px;max-width:1400px;margin:0 auto">
   <div style="color:#D22B42;font-size:0.75rem;font-weight:700;letter-spacing:0.18em;text-transform:uppercase;margin-bottom:20px">Get Involved</div>
   <h1 style="font-size:clamp(3.5rem,7.5vw,6.875rem);font-weight:800;line-height:0.95;letter-spacing:-0.02em;text-transform:uppercase;margin:0 0 28px;color:#181818">Pick up<br><span style="margin-left:0.9em;color:#D22B42">a driver.</span></h1>
-  <p style="font-size:1.125rem;line-height:1.65;max-width:580px;margin:0">Everything we run is run by volunteers. Five ways in — one of them is the reason this page exists.</p>
+  <p style="font-size:1.125rem;line-height:1.65;max-width:580px;margin:0">Apply for an internship or find a way to volunteer with Tech Awareness.</p>
+  <a href="#internship" style="display:inline-block;margin-top:24px;color:#181818;font-weight:700;text-decoration:underline;text-underline-offset:4px" style-hover="color:#D22B42">Apply for the internship</a>
 </header>
+
+<section id="internship" aria-labelledby="internship-heading" style="background:#fff;padding:80px 56px">
+  <div class="internship-layout">
+    <div>
+      <h2 id="internship-heading" style="font-size:clamp(2.5rem,4.5vw,4rem);font-weight:800;line-height:1;letter-spacing:-0.02em;text-transform:uppercase;margin:0 0 24px;color:#181818">Internship<span style="color:#D22B42">.</span></h2>
+      <p>Work on a defined Tech Awareness project with a mentor. You’ll agree on what to deliver, get feedback on a draft, and revise your work before handing it off.</p>
+      <p>You might draft a chapter launch kit, prepare webinar materials, or improve a workshop handout.</p>
+    </div>
+    <form id="internship-form" action="/api/internship" method="post" aria-labelledby="internship-form-heading">
+      <h3 id="internship-form-heading" style="font-size:1.5rem;color:#181818;margin:0">Apply for the internship</h3>
+      <p style="margin:0">All fields are required.</p>
+      <div class="internship-names">
+        <label>First name <input name="firstName" autocomplete="given-name" maxlength="120" required="required"></label>
+        <label>Last name <input name="lastName" autocomplete="family-name" maxlength="120" required="required"></label>
+      </div>
+      <label>Email <input name="email" type="email" autocomplete="email" maxlength="254" required="required"></label>
+      <label>When are you available? <textarea name="availability" rows="2" maxlength="500" required="required"></textarea></label>
+      <label>Why are you interested in the internship? <textarea name="interest" rows="4" maxlength="2000" required="required"></textarea></label>
+      <button type="submit" disabled="disabled">Submit application</button>
+      <p id="internship-status" role="status"></p>
+      <noscript>Enable JavaScript to submit your application.</noscript>
+    </form>
+  </div>
+</section>
 
 <section data-screen-label="Chapter leader ask" style="background:#2E2B25;color:#F8F3F1;padding:96px 56px">
   <div style="max-width:1400px;margin:0 auto">
@@ -78,7 +119,7 @@
 <section data-screen-label="How to start" style="padding:0 56px 96px;max-width:1400px;margin:0 auto">
   <div style="background:#181818;color:#F8F3F1;border-radius:24px;padding:48px;display:flex;align-items:center;justify-content:space-between;gap:40px;flex-wrap:wrap">
     <div>
-      <h2 style="font-size:2rem;font-weight:800;text-transform:uppercase;letter-spacing:-0.01em;margin:0 0 12px">No application form<span style="color:#D22B42">.</span></h2>
+      <h2 style="font-size:2rem;font-weight:800;text-transform:uppercase;letter-spacing:-0.01em;margin:0 0 12px">General volunteering<span style="color:#D22B42">.</span></h2>
       <p style="font-size:0.938rem;line-height:1.65;margin:0 0 10px;opacity:0.8;max-width:520px">Email us your town and what you want to do. A human writes back — usually the same day.</p>
     </div>
     <a href="mailto:contact@techawarenessma.com?subject=Volunteering" style="background:#F8F3F1;color:#181818;padding:18px 36px;border-radius:999px;font-size:1rem;font-weight:700;white-space:nowrap" style-hover="background:#FAC206;color:#181818">contact@techawarenessma.com →</a>
