@@ -1,0 +1,35 @@
+/* Fellowship page additions. Base layout and form styles come from internship.css. */
+:where(.fellowship-content) .hero-title { max-width: 14ch; }
+:where(.fellowship-content) .fellowship-note { margin-top: 1rem; color: var(--muted); font-size: .925rem; }
+:where(.fellowship-content) .fellowship-stages { padding-block: clamp(2rem, 5vw, 4rem); border-top: 1px solid var(--border); }
+:where(.fellowship-content) .fellowship-lede { max-width: 46rem; margin-top: 1rem; font-size: 1.05rem; }
+:where(.fellowship-content) .fellowship-steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(1rem, 3vw, 2rem); list-style: none; margin: 2rem 0 0; padding: 0; }
+:where(.fellowship-content) .fellowship-steps li { background: #fff; border: 1px solid var(--border); border-radius: 1rem; padding: 1.5rem; }
+:where(.fellowship-content) .fellowship-steps h3 { margin: .5rem 0 .5rem; }
+:where(.fellowship-content) .fellowship-step-number { color: var(--red); font-weight: 800; font-size: 1.5rem; letter-spacing: -.02em; }
+:where(.fellowship-content) .overview { border-top: 1px solid var(--border); }
+:where(.fellowship-content) .fellowship-two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; max-width: none; }
+:where(.fellowship-content) .fellowship-two-col h3 { margin-top: 0; }
+:where(.fellowship-content) select { display: block; width: 100%; margin-top: .35rem; border: 1px solid #8b837e; border-radius: .4rem; background: white; color: var(--ink); padding: .65rem .75rem; font: inherit; }
+:where(.fellowship-content) .label-text { color: var(--ink); font-size: .925rem; font-weight: 600; }
+:where(.fellowship-content) .choice-row { display: flex; gap: 1.5rem; margin-top: .4rem; }
+:where(.fellowship-content) .choice { display: inline-flex; align-items: center; gap: .5rem; font-weight: 500; }
+:where(.fellowship-content) .choice-block { display: flex; align-items: flex-start; gap: .65rem; font-size: .9rem; line-height: 1.5; }
+:where(.fellowship-content) .choice input { display: inline-block; width: auto; margin: 0; accent-color: var(--red); }
+:where(.fellowship-content) .choice-block input { margin-top: .3rem; flex: none; }
+:where(.fellowship-content) .guardian-fields { margin-top: 1rem; }
+:where(.fellowship-content) .guardian-fields[hidden] { display: none; }
+:where(.fellowship-content) .fellowship-trap { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
+:where(.fellowship-content) #fellowship-form { min-width: 0; background: white; border: 1px solid var(--border); border-radius: 1rem; padding: clamp(1.15rem, 4vw, 2.5rem); }
+:where(.fellowship-content) #fellowship-form button { margin-top: 1.5rem; }
+:where(.fellowship-content) #fellowship-status { margin-top: .8rem; font-size: .9rem; font-weight: 600; }
+:where(.fellowship-content) #fellowship-status:empty { margin: 0; }
+:where(.fellowship-content) #fellowship-status[data-error] { color: var(--red); }
+:where(.fellowship-content) [data-word-count] { font-weight: 600; }
+
+@media (max-width: 760px) {
+  :where(.fellowship-content) .fellowship-steps, :where(.fellowship-content) .fellowship-two-col { grid-template-columns: 1fr; }
+}
+@media (max-width: 440px) {
+  :where(.fellowship-content) #fellowship-form .button { width: 100%; }
+}
