@@ -67,7 +67,10 @@ export default {
     if (words < 50) return bad('Your essay is too short. Aim for about 300 words.');
 
     const apiKey = process.env.RESEND_API_KEY;
-    if (!apiKey) return Response.json({ error: 'Email delivery is unavailable.' }, { status: 503 });
+    if (!apiKey) {
+      console.error('fellowship: RESEND_API_KEY is not set for this environment');
+      return Response.json({ error: 'Email delivery is unavailable.' }, { status: 503 });
+    }
 
     const lines = [
       'TAA Fellowship application (stage 1)',
@@ -105,8 +108,10 @@ export default {
         signal: AbortSignal.timeout(10000),
       });
       if (response.ok) return Response.json({ ok: true });
-    } catch {
-      // Same response for network errors and rejected sends.
+      const detail = await response.text().catch(() => '');
+      console.error(`fellowship: Resend rejected the send (${response.status}): ${detail.slice(0, 300)}`);
+    } catch (error) {
+      console.error(`fellowship: send failed: ${error?.message ?? error}`);
     }
     return Response.json({ error: 'Email delivery failed.' }, { status: 502 });
   },
