@@ -4,7 +4,6 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script src="./support.js"></script>
-  <link rel="stylesheet" href="internship.css">
   <link rel="stylesheet" href="fellowship.css">
   <script src="fellowship.js" defer></script>
 </head>
@@ -12,7 +11,7 @@
 <x-dc>
 <helmet>
   <title>The TAA Fellowship | Tech Awareness Association</title>
-  <meta name="description" content="A selective program for high school students in grade 10 and up who want to start a Tech Awareness Association chapter in their own town.">
+  <meta name="description" content="A selective program for high school students in grades 10 to 12 who want to start a Tech Awareness Association chapter in their own town. Apply by February 1, 2027.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous">
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
@@ -26,87 +25,100 @@
 <link rel="stylesheet" href="get-involved.css">
 </helmet>
 
-<div class="involved-shell">
+<div class="involved-shell fw">
   <div class="involved-nav">
     <dc-import name="SiteNav" active="start" hint-size="100%,84px"></dc-import>
   </div>
-  <main class="involved-page">
-    <div class="internship-content fellowship-content">
-    <section id="fellowship" class="hero" aria-labelledby="fellowship-heading">
-      <div class="container hero-grid">
-        <div class="hero-copy">
-          <p class="eyebrow">The TAA Fellowship</p>
-          <h1 id="fellowship-heading" class="hero-title">Start a chapter in your town.</h1>
-          <p class="hero-description">A selective program for high school students in grade 10 and up who want to found a Tech Awareness Association chapter where they live. You earn your spot by planning a real first workshop for your town.</p>
-          <p class="deadline">Application deadline <time datetime="2027-02-01" data-fellowship-deadline>February 1, 2027</time></p>
-          <a class="button" href="#application">Start your application <span aria-hidden="true">↓</span></a>
+
+  <main>
+    <header class="fw-hero" aria-labelledby="fw-title">
+      <div class="fw-hero-copy">
+        <p class="fw-kicker">The TAA Fellowship</p>
+        <h1 id="fw-title" class="fw-display">Start a chapter in your town<span class="fw-dot">.</span></h1>
+        <p class="fw-lead">A selective program for high school students who want to bring free repair and tech help to the place they live. You earn your spot by planning a real first workshop for your town.</p>
+        <div class="fw-actions">
+          <a class="fw-btn" href="#application">Start your application</a>
+          <a class="fw-link" href="#how">How selection works</a>
         </div>
-        <img class="hero-image" src="uploads/DSC_5283%20copy.jpeg" alt="Students and community members working on devices together at a Tech Awareness workshop">
       </div>
+      <figure class="fw-hero-photo">
+        <img src="uploads/fellowship-hero.webp" width="1000" height="1250" fetchpriority="high"
+          alt="Ronit Sharma, Tech Awareness founder, holding up the inside of a laptop">
+        <p class="fw-stamp">Applications close <time datetime="2027-02-01" data-fellowship-deadline>February 1, 2027</time></p>
+      </figure>
+    </header>
+
+    <section class="fw-facts" aria-label="Fellowship at a glance">
+      <dl>
+        <div><dt>Who</dt><dd>Grades 10 to 12</dd></div>
+        <div><dt>Where</dt><dd>Any US town without a chapter</dd></div>
+        <div><dt>Role</dt><dd>Volunteer, no stipend</dd></div>
+        <div><dt>Deadline</dt><dd>February 1, 2027</dd></div>
+      </dl>
     </section>
 
-    <section class="container overview" aria-labelledby="eligibility-heading">
-      <div>
-        <p class="eyebrow">Who can apply</p>
-        <h2 id="eligibility-heading">Students who want to lead, not just join.</h2>
+    <section id="how" class="fw-section fw-how" aria-labelledby="how-title">
+      <div class="fw-how-head">
+        <p class="fw-kicker">How it works</p>
+        <h2 id="how-title" class="fw-h2">Three stages. One decides<span class="fw-dot">.</span></h2>
+        <p>Not everyone who applies gets in. The essay helps us screen. Your trial project decides who is accepted.</p>
       </div>
-      <div class="overview-details">
-        <ul>
-          <li>You are in grade 10, 11 or 12.</li>
-          <li>You live in a US town that does not have a Tech Awareness chapter yet.</li>
-          <li>If you are under 18, a parent or guardian knows you are applying and can be contacted.</li>
-        </ul>
-        <p class="fellowship-note">Fellows are volunteers. The fellowship has no stipend.</p>
-      </div>
-    </section>
-
-    <section class="container fellowship-stages" aria-labelledby="stages-heading">
-      <p class="eyebrow">How it works</p>
-      <h2 id="stages-heading">Three stages. The trial project decides.</h2>
-      <p class="fellowship-lede">Not everyone who applies gets in. The essay helps us screen applications. Your trial project decides who is accepted.</p>
-      <ol class="fellowship-steps">
+      <ol class="fw-steps">
         <li>
-          <span class="fellowship-step-number" aria-hidden="true">01</span>
-          <h3>Application form</h3>
-          <p>Your contact details, school, grade and town, plus a parent or guardian contact if you are under 18.</p>
+          <span class="fw-num" aria-hidden="true">1</span>
+          <div>
+            <h3>Application form</h3>
+            <p>Your contact details, school, grade and town, plus a parent or guardian contact if you are under 18.</p>
+          </div>
         </li>
         <li>
-          <span class="fellowship-step-number" aria-hidden="true">02</span>
-          <h3>Short essay</h3>
-          <p>About 300 words on a technology problem you have seen in your town and how a chapter would help.</p>
+          <span class="fw-num" aria-hidden="true">2</span>
+          <div>
+            <h3>Short essay</h3>
+            <p>About 300 words on a technology problem you have seen in your town and how a chapter would help.</p>
+          </div>
         </li>
-        <li>
-          <span class="fellowship-step-number" aria-hidden="true">03</span>
-          <h3>Trial project</h3>
-          <p>If invited, you plan a real first workshop for your town and show us you can do the repairs and the teaching.</p>
+        <li class="fw-step-key">
+          <span class="fw-num" aria-hidden="true">3</span>
+          <div>
+            <h3>Trial project <span class="fw-tag">This decides it</span></h3>
+            <p>If invited, you plan a real first workshop for your town and show us you can do the repairs and the teaching.</p>
+          </div>
         </li>
       </ol>
     </section>
 
-    <section class="container overview" aria-labelledby="trial-heading">
-      <div>
-        <p class="eyebrow">The trial project</p>
-        <h2 id="trial-heading">Plan a real first workshop.</h2>
-      </div>
-      <div class="overview-details">
-        <ul>
-          <li><strong>Venue:</strong> a named library, senior center or community space, and the staff member you spoke with.</li>
-          <li><strong>Pitch:</strong> the email or one-page pitch you would send that venue.</li>
-          <li><strong>Workshop plan:</strong> topic, audience, length, equipment, and what attendees leave able to do.</li>
-          <li><strong>Device-fix video:</strong> you doing and explaining a basic repair.</li>
-          <li><strong>Venue note:</strong> a short note from your venue contact saying they are open to hosting. No booked date needed.</li>
-          <li><strong>Video call:</strong> a short call with two TAA team members where you walk us through your plan.</li>
-        </ul>
-        <p class="fellowship-note">Contact venues as an applicant, not as a TAA chapter. Please don't use the Tech Awareness name or logo until you sign a chapter agreement.</p>
+    <section class="fw-band fw-trial" aria-labelledby="trial-title">
+      <div class="fw-trial-inner">
+        <img class="fw-trial-photo" src="uploads/fellowship-repair.webp" width="900" height="1125" loading="lazy"
+          alt="A student working a phone repair on a blue repair mat">
+        <div>
+          <p class="fw-kicker">The trial project</p>
+          <h2 id="trial-title" class="fw-h2">Plan a real first workshop<span class="fw-dot">.</span></h2>
+          <ul class="fw-checklist">
+            <li><strong>Venue</strong><span>A named library, senior center or community space, and the staff member you spoke with.</span></li>
+            <li><strong>Pitch</strong><span>The email or one-page pitch you would send that venue.</span></li>
+            <li><strong>Workshop plan</strong><span>Topic, audience, length, equipment, and what attendees leave able to do.</span></li>
+            <li><strong>Device-fix video</strong><span>You doing and explaining a basic repair.</span></li>
+            <li><strong>Venue note</strong><span>A short note from your venue contact saying they are open to hosting. No booked date needed.</span></li>
+            <li><strong>Video call</strong><span>A short call with two TAA team members where you walk us through your plan.</span></li>
+          </ul>
+          <p class="fw-rule">Contact venues as an applicant, not as a TAA chapter. Please don't use the Tech Awareness name or logo until you sign a chapter agreement.</p>
+        </div>
       </div>
     </section>
 
-    <section class="container overview" aria-labelledby="commit-heading">
-      <div>
-        <p class="eyebrow">If you are accepted</p>
-        <h2 id="commit-heading">What you commit to, and what we provide.</h2>
+    <section class="fw-section fw-deal" aria-labelledby="deal-title">
+      <figure class="fw-wide">
+        <img src="uploads/fellowship-session.webp" width="1800" height="857" loading="lazy"
+          alt="A one-on-one session over an open laptop at Southgate Senior Center">
+        <figcaption>A chapter is free, public and recurring, at a fixed venue like a library or senior center.</figcaption>
+      </figure>
+      <div class="fw-deal-head">
+        <p class="fw-kicker">If you are accepted</p>
+        <h2 id="deal-title" class="fw-h2">What you commit to, and what we provide<span class="fw-dot">.</span></h2>
       </div>
-      <div class="overview-details fellowship-two-col">
+      <div class="fw-deal-cols">
         <div>
           <h3>You commit to</h3>
           <ul>
@@ -128,134 +140,95 @@
       </div>
     </section>
 
-    <section id="application" class="application" aria-labelledby="application-heading">
-      <div class="container application-grid">
-        <aside class="application-guide">
-          <p class="eyebrow">Apply</p>
-          <h2 id="application-heading">Fellowship application</h2>
-          <p>This is stage one. If your application fits, we will email you the trial project brief.</p>
-          <div class="prepare">
-            <h3>Before you start</h3>
-            <ul>
-              <li>Know which town you would start a chapter in.</li>
-              <li>If you are under 18, have a parent or guardian's name and email ready.</li>
-              <li>Draft your essay first. Aim for about 300 words.</li>
-            </ul>
-          </div>
-          <p class="questions">Questions about applying? <a href="mailto:contact@techawarenessma.com?subject=Fellowship%20question">Contact our team</a>. We use your answers only to review your application. See our <a href="Privacy.dc.html">privacy policy</a>.</p>
+    <section id="application" class="fw-apply" aria-labelledby="apply-title">
+      <div class="fw-apply-inner">
+        <aside class="fw-apply-guide">
+          <p class="fw-kicker fw-kicker-light">Apply</p>
+          <h2 id="apply-title" class="fw-h2">Fellowship application<span class="fw-dot fw-dot-yellow">.</span></h2>
+          <p>This is stage one. If your application fits, we email you the trial project brief.</p>
+          <h3>Before you start</h3>
+          <ul>
+            <li>Know which town you would start a chapter in.</li>
+            <li>If you are under 18, have a parent or guardian's name and email ready.</li>
+            <li>Draft your essay first. Aim for about 300 words.</li>
+          </ul>
+          <p class="fw-small">Questions? <a href="mailto:contact@techawarenessma.com?subject=Fellowship%20question">contact@techawarenessma.com</a>. We use your answers only to review your application. See our <a href="Privacy.dc.html">privacy policy</a>.</p>
         </aside>
 
-        <form id="fellowship-form" action="/api/fellowship" method="post" aria-labelledby="fellowship-form-title">
-          <div class="form-heading">
+        <form id="fellowship-form" class="fw-form" action="/api/fellowship" method="post" aria-labelledby="fellowship-form-title">
+          <div class="fw-form-head">
             <h3 id="fellowship-form-title">Your application</h3>
             <p>All fields are required unless marked optional.</p>
           </div>
+
           <fieldset>
             <legend>About you</legend>
-            <div class="names">
-              <div class="field">
-                <label for="f-first-name">First name</label>
-                <input id="f-first-name" name="firstName" autocomplete="given-name" maxlength="120" required="required">
-              </div>
-              <div class="field">
-                <label for="f-last-name">Last name</label>
-                <input id="f-last-name" name="lastName" autocomplete="family-name" maxlength="120" required="required">
-              </div>
+            <div class="fw-row">
+              <label class="fw-field">First name<input name="firstName" autocomplete="given-name" maxlength="120" required="required"></label>
+              <label class="fw-field">Last name<input name="lastName" autocomplete="family-name" maxlength="120" required="required"></label>
             </div>
-            <div class="field">
-              <label for="f-email">Email address</label>
-              <input id="f-email" name="email" type="email" autocomplete="email" maxlength="254" required="required">
-            </div>
-            <div class="names">
-              <div class="field">
-                <label for="f-school">School</label>
-                <input id="f-school" name="school" maxlength="160" required="required">
-              </div>
-              <div class="field">
-                <label for="f-grade">Grade this school year</label>
-                <select id="f-grade" name="grade" required="required">
+            <label class="fw-field">Email address<input name="email" type="email" autocomplete="email" maxlength="254" required="required"></label>
+            <div class="fw-row">
+              <label class="fw-field">School<input name="school" maxlength="160" required="required"></label>
+              <label class="fw-field">Grade this school year
+                <select name="grade" required="required">
                   <option value="">Choose your grade</option>
                   <option value="10">Grade 10</option>
                   <option value="11">Grade 11</option>
                   <option value="12">Grade 12</option>
                 </select>
-              </div>
+              </label>
             </div>
-            <div class="names">
-              <div class="field">
-                <label for="f-town">Town for your chapter</label>
-                <input id="f-town" name="town" autocomplete="address-level2" maxlength="120" required="required">
-              </div>
-              <div class="field">
-                <label for="f-state">State</label>
-                <input id="f-state" name="state" autocomplete="address-level1" maxlength="40" required="required" placeholder="MA">
-              </div>
+            <div class="fw-row fw-row-town">
+              <label class="fw-field">Town for your chapter<input name="town" autocomplete="address-level2" maxlength="120" required="required"></label>
+              <label class="fw-field">State<input name="state" autocomplete="address-level1" maxlength="40" required="required" placeholder="MA"></label>
             </div>
           </fieldset>
 
           <fieldset>
             <legend>Parent or guardian</legend>
-            <div class="field">
-              <p class="label-text" id="f-age-label">Are you under 18?</p>
-              <div class="choice-row" role="radiogroup" aria-labelledby="f-age-label">
-                <label class="choice"><input type="radio" name="under18" value="yes" required="required"> Yes</label>
-                <label class="choice"><input type="radio" name="under18" value="no"> No</label>
-              </div>
+            <p class="fw-question" id="f-age-label">Are you under 18?</p>
+            <div class="choice-row fw-choices" role="radiogroup" aria-labelledby="f-age-label">
+              <label class="fw-choice"><input type="radio" name="under18" value="yes" required="required"><span>Yes</span></label>
+              <label class="fw-choice"><input type="radio" name="under18" value="no"><span>No</span></label>
             </div>
-            <div class="guardian-fields" data-guardian>
-              <p class="hint" id="f-guardian-help">Required if you are under 18. We only contact them about the fellowship, including a permission form if you are accepted.</p>
-              <div class="names">
-                <div class="field">
-                  <label for="f-guardian-name">Parent or guardian name</label>
-                  <input id="f-guardian-name" name="guardianName" maxlength="160">
-                </div>
-                <div class="field">
-                  <label for="f-guardian-email">Parent or guardian email</label>
-                  <input id="f-guardian-email" name="guardianEmail" type="email" maxlength="254">
-                </div>
+            <div class="fw-guardian" data-guardian>
+              <p class="fw-hint" id="f-guardian-help">Required if you are under 18. We only contact them about the fellowship, including a permission form if you are accepted.</p>
+              <div class="fw-row">
+                <label class="fw-field">Parent or guardian name<input name="guardianName" maxlength="160"></label>
+                <label class="fw-field">Parent or guardian email<input name="guardianEmail" type="email" maxlength="254"></label>
               </div>
-              <div class="field">
-                <label for="f-guardian-phone">Parent or guardian phone <span class="optional">(optional)</span></label>
-                <input id="f-guardian-phone" name="guardianPhone" type="tel" maxlength="40">
-              </div>
+              <label class="fw-field">Parent or guardian phone <span class="fw-optional">optional</span><input name="guardianPhone" type="tel" maxlength="40"></label>
             </div>
           </fieldset>
 
           <fieldset>
             <legend>Your essay</legend>
-            <div class="field">
-              <label for="f-essay">What technology problem have you seen in your town, and how would a Tech Awareness chapter help?</label>
-              <p id="f-essay-help" class="hint">About 300 words. Be specific to your town. <span data-word-count>0 words</span></p>
-              <textarea id="f-essay" name="essay" rows="9" maxlength="4000" required="required"></textarea>
-            </div>
-            <div class="field">
-              <label for="f-venue">Any venue in mind? <span class="optional">(optional)</span></label>
-              <input id="f-venue" name="venueIdea" maxlength="200" placeholder="For example, your town's public library">
-            </div>
-            <div class="field">
-              <label for="f-heard">How did you hear about the fellowship? <span class="optional">(optional)</span></label>
-              <input id="f-heard" name="heardFrom" maxlength="200">
-            </div>
+            <label class="fw-field">What technology problem have you seen in your town, and how would a Tech Awareness chapter help?
+              <span class="fw-hint" id="f-essay-help">About 300 words. Be specific to your town. <span class="fw-count" data-word-count>0 words</span></span>
+              <textarea name="essay" rows="9" maxlength="4000" required="required"></textarea>
+            </label>
+            <label class="fw-field">Any venue in mind? <span class="fw-optional">optional</span><input name="venueIdea" maxlength="200" placeholder="For example, your town's public library"></label>
+            <label class="fw-field">How did you hear about the fellowship? <span class="fw-optional">optional</span><input name="heardFrom" maxlength="200"></label>
           </fieldset>
 
           <fieldset>
             <legend>Before you send</legend>
-            <label class="choice choice-block"><input type="checkbox" name="understands" value="yes" required="required"> I understand that the trial project decides who is accepted, and that I should not use the Tech Awareness name or logo unless I sign a chapter agreement.</label>
+            <label class="fw-check"><input type="checkbox" name="understands" value="yes" required="required"><span>I understand that the trial project decides who is accepted, and that I should not use the Tech Awareness name or logo unless I sign a chapter agreement.</span></label>
           </fieldset>
 
           <div class="fellowship-trap" aria-hidden="true">
-            <label for="f-website">Leave this field empty</label>
-            <input id="f-website" name="website" tabindex="-1" autocomplete="off">
+            <label>Leave this field empty<input name="website" tabindex="-1" autocomplete="off"></label>
           </div>
 
-          <button class="button" type="submit" disabled="disabled">Submit application</button>
+          <button class="fw-btn fw-submit" type="submit" disabled="disabled">Submit application</button>
           <p id="fellowship-status" role="status"></p>
           <noscript>Enable JavaScript to submit your application, or email contact@techawarenessma.com.</noscript>
         </form>
       </div>
     </section>
-    </div>
   </main>
+
   <div class="involved-footer">
     <dc-import name="SiteFooter" hint-size="100%,640px"></dc-import>
   </div>
