@@ -96,49 +96,6 @@
           <a class="button" href="mailto:contact@techawarenessma.com?subject=Internship%20application&amp;body=First%20and%20last%20name%3A%0AEmail%3A%0APortfolio%20or%20LinkedIn%20URL%20%28optional%29%3A%0A%0AWhy%20Tech%20Awareness%20Association%3F%20What%20draws%20you%20to%20our%20work%20and%20how%20would%20you%20like%20to%20contribute%3F%0A%0A%0APlease%20attach%20your%20resume%20as%20a%20PDF.%0A">Email your application</a>
         </div>
 
-        <form id="internship-form" class="form-paused" action="/api/internship" method="post" enctype="multipart/form-data" aria-labelledby="form-title">
-          <div class="form-heading">
-            <h3 id="form-title">Your application</h3>
-            <p>All fields are required unless marked optional.</p>
-          </div>
-          <fieldset>
-            <legend>Contact information</legend>
-            <div class="names">
-              <div class="field">
-                <label for="first-name">First name</label>
-                <input id="first-name" name="firstName" autocomplete="given-name" maxlength="120" required="required">
-              </div>
-              <div class="field">
-                <label for="last-name">Last name</label>
-                <input id="last-name" name="lastName" autocomplete="family-name" maxlength="120" required="required">
-              </div>
-            </div>
-            <div class="field">
-              <label for="email">Email address</label>
-              <input id="email" name="email" type="email" autocomplete="email" maxlength="254" required="required">
-            </div>
-          </fieldset>
-          <fieldset>
-            <legend>Experience and interests</legend>
-            <div class="field">
-              <label for="resume">Résumé</label>
-              <p id="resume-help" class="hint">PDF only, up to 3 MB.</p>
-              <input id="resume" name="resume" type="file" accept=".pdf,application/pdf" aria-describedby="resume-help" required="required">
-            </div>
-            <div class="field">
-              <label for="portfolio">Portfolio or LinkedIn URL <span class="optional">(optional)</span></label>
-              <input id="portfolio" name="portfolio" type="url" autocomplete="url" maxlength="500" placeholder="https://">
-            </div>
-            <div class="field">
-              <label for="interest">Why Tech Awareness Association?</label>
-              <p id="interest-help" class="hint">Tell us what draws you to our work and how you’d like to contribute.</p>
-              <textarea id="interest" name="interest" rows="4" maxlength="2000" aria-describedby="interest-help" required="required"></textarea>
-            </div>
-          </fieldset>
-          <button class="button" type="submit" disabled="disabled">Submit application</button>
-          <p id="internship-status" role="status"></p>
-          <noscript>Enable JavaScript to submit your application.</noscript>
-        </form>
       </div>
     </section>
     </div>
