@@ -166,7 +166,7 @@
 }
 
 /* Email fallback while form delivery is down */
-#fellowship-form[hidden] { display: none !important; }
+#fellowship-form.form-paused { display: none !important; }
 .fw-email-apply .fw-form-head a { color: var(--ink); font-weight: 700; }
 .fw-email-list { margin: 1.25rem 0 1.5rem; padding-left: 1.2rem; display: grid; gap: .5rem; }
 .fw-email-apply .fw-submit { display: flex; width: 100%; text-align: center; text-decoration: none; }
