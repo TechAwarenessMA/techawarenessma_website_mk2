@@ -155,7 +155,22 @@
           <p class="fw-small">Questions? <a href="mailto:contact@techawarenessma.com?subject=Fellowship%20question">contact@techawarenessma.com</a>. We use your answers only to review your application. See our <a href="Privacy.dc.html">privacy policy</a>.</p>
         </aside>
 
-        <form id="fellowship-form" class="fw-form" action="/api/fellowship" method="post" aria-labelledby="fellowship-form-title">
+        <div class="fw-form fw-email-apply">
+          <div class="fw-form-head">
+            <h3>Apply by email</h3>
+            <p>For now, send your application to <a href="mailto:contact@techawarenessma.com">contact@techawarenessma.com</a>. The button opens an email with everything we need listed.</p>
+          </div>
+          <ul class="fw-email-list">
+            <li>Your name, email, school and grade</li>
+            <li>The town and state for your chapter</li>
+            <li>If you are under 18, a parent or guardian's name and email</li>
+            <li>Your essay, about 300 words, on a technology problem in your town and how a chapter would help</li>
+          </ul>
+          <a class="fw-btn fw-submit" href="mailto:contact@techawarenessma.com?subject=Fellowship%20application&amp;body=First%20and%20last%20name%3A%0AEmail%3A%0ASchool%3A%0AGrade%20%2810%2C%2011%20or%2012%29%3A%0ATown%20and%20state%20for%20your%20chapter%3A%0AAre%20you%20under%2018%3F%20If%20yes%2C%20a%20parent%20or%20guardian%27s%20name%20and%20email%3A%0A%0AEssay%20%28about%20300%20words%29%3A%20What%20technology%20problem%20have%20you%20seen%20in%20your%20town%2C%20and%20how%20would%20a%20Tech%20Awareness%20chapter%20help%3F%0A%0A%0AAny%20venue%20in%20mind%3F%20%28optional%29%3A%0AHow%20did%20you%20hear%20about%20the%20fellowship%3F%20%28optional%29%3A%0A">Email your application</a>
+          <p class="fw-small">Applications close February 1, 2027.</p>
+        </div>
+
+        <form id="fellowship-form" hidden class="fw-form" action="/api/fellowship" method="post" aria-labelledby="fellowship-form-title">
           <div class="fw-form-head">
             <h3 id="fellowship-form-title">Your application</h3>
             <p>All fields are required unless marked optional.</p>
