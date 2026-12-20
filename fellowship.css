@@ -17,7 +17,7 @@
 }
 .fw *, .fw *::before, .fw *::after { box-sizing: border-box; }
 .fw main h1, .fw main h2, .fw main h3, .fw main p, .fw main ul, .fw main ol, .fw main dl, .fw main figure { margin: 0; }
-.fw main img { display: block; max-width: 100%; }
+.fw main img { display: block; max-width: 100%; height: auto; }
 
 .fw-kicker { color: var(--red); font-size: .75rem; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; margin-bottom: 1.1rem !important; }
 .fw-kicker-light { color: var(--yellow); }
