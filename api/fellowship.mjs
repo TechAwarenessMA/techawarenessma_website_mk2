@@ -14,6 +14,7 @@ const optional = {
   venueIdea: 200,
   heardFrom: 200,
 };
+const closesAt = Date.parse('2027-02-02T05:00:00Z'); // end of Feb 1, 2027, Eastern
 const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 function text(input, field) {
@@ -28,6 +29,8 @@ export default {
     if (request.method !== 'POST') {
       return Response.json({ error: 'Method not allowed.' }, { status: 405, headers: { Allow: 'POST' } });
     }
+
+    if (Date.now() >= closesAt) return Response.json({ error: 'Applications for this round are closed.' }, { status: 400 });
 
     const input = await request.formData().catch(() => null);
     if (!input) return bad('Complete every required field.');

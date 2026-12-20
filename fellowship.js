@@ -1,5 +1,6 @@
-// Set this before launch, for example '2027-02-15'. Empty shows "to be announced".
-const fellowshipDeadline = '';
+// Last day to apply (Eastern time). Keep in sync with api/fellowship.mjs and Fellowship.dc.html.
+const fellowshipDeadline = '2027-02-01';
+const fellowshipClosesAt = new Date('2027-02-02T05:00:00Z'); // midnight Eastern after the deadline
 
 function countWords(text) {
   return (text.trim().match(/\S+/g) || []).length;
@@ -73,6 +74,10 @@ function initializeFellowshipForm() {
     counter.textContent = `${words} ${words === 1 ? 'word' : 'words'}`;
   });
   form.querySelectorAll('input[name="under18"]').forEach((radio) => radio.addEventListener('change', () => updateGuardianFields(form)));
+  if (Date.now() >= fellowshipClosesAt.getTime()) {
+    form.querySelector('#fellowship-status').textContent = 'Applications for this round are closed.';
+    return;
+  }
   form.addEventListener('submit', submitFellowshipApplication);
   form.querySelector('button[type="submit"]').disabled = false;
 
