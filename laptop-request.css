@@ -1,0 +1,10 @@
+/* Laptop request page. Builds on the shared .fw styles in fellowship.css. */
+.laptop-page .fw-apply-guide .fw-display { color: var(--paper); font-size: clamp(2.6rem, 5.2vw, 4.75rem); }
+.laptop-page .fw-choices { flex-wrap: wrap; }
+.laptop-uses { display: grid; gap: .7rem; margin: .8rem 0 1.4rem; }
+.laptop-page .fw-form textarea { min-height: 8rem; }
+.laptop-trap { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
+#laptop-status { margin-top: 1rem !important; font-weight: 600; font-size: .95rem; line-height: 1.55; }
+#laptop-status:empty { margin: 0 !important; }
+#laptop-status[data-error] { color: var(--red); }
+.laptop-form-title { color: var(--ink); font-size: 1.6rem; font-weight: 800; text-transform: uppercase; letter-spacing: -.01em; }

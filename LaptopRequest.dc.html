@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+  <link rel="stylesheet" href="fellowship.css">
+  <link rel="stylesheet" href="laptop-request.css">
+  <script src="laptop-request.js" defer></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+  <title>Request a laptop | Tech Awareness Association</title>
+  <meta name="description" content="Ask Tech Awareness Association for a free refurbished laptop. A request does not guarantee a laptop.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    html,body{margin:0;padding:0;background:#F8F3F1;color:#2C3E50;font-family:'Poppins',sans-serif;}
+    a{color:#2C3E50;text-decoration:none;}
+    a:hover{color:#D22B42;}
+    ::selection{background:#FAC206;color:#181818;}
+    :focus-visible{outline:2px solid #0B7DA8;outline-offset:2px;}
+  </style>
+<link rel="stylesheet" href="get-involved.css">
+</helmet>
+
+<div class="involved-shell fw laptop-page">
+  <div class="involved-nav">
+    <dc-import name="SiteNav" active="programs" hint-size="100%,84px"></dc-import>
+  </div>
+
+  <main>
+    <section id="request" class="fw-apply" aria-labelledby="laptop-title">
+      <div class="fw-apply-inner">
+        <div class="fw-apply-guide">
+          <p class="fw-kicker fw-kicker-light">Laptop donation program</p>
+          <h1 id="laptop-title" class="fw-display">Request a laptop<span class="fw-dot fw-dot-yellow">.</span></h1>
+          <p>Refurbished laptops are free to people who need one and don't have one. Tell us a little about what you need it for.</p>
+          <h3>What to know first</h3>
+          <ul>
+            <li>A request does not guarantee a laptop. It depends on what we have.</li>
+            <li>The program was set up for Worcester residents, so we ask which town you live in.</li>
+            <li>We follow up by email.</li>
+            <li>If you are under 18, ask a parent or guardian to send this for you.</li>
+          </ul>
+          <p class="fw-small">We use your answers only to review your request and contact you about it. Please leave out income, ID numbers and medical details. Questions? <a href="mailto:contact@techawarenessma.com?subject=Laptop%20request%20question">contact@techawarenessma.com</a>. See our <a href="Privacy.dc.html">privacy policy</a>.</p>
+        </div>
+
+        <form id="laptop-form" class="fw-form" action="/api/laptop-request" method="post" aria-labelledby="laptop-form-title">
+          <div class="fw-form-head">
+            <h2 id="laptop-form-title" class="laptop-form-title">Your request</h2>
+            <p>All fields are required unless marked optional.</p>
+          </div>
+
+          <fieldset>
+            <legend>How to reach you</legend>
+            <div class="fw-row">
+              <label class="fw-field">First name<input name="firstName" autocomplete="given-name" maxlength="120" required="required"></label>
+              <label class="fw-field">Last name<input name="lastName" autocomplete="family-name" maxlength="120" required="required"></label>
+            </div>
+            <label class="fw-field">Email address<input name="email" type="email" autocomplete="email" maxlength="254" required="required"></label>
+            <label class="fw-field">Phone <span class="fw-optional">optional</span><input name="phone" type="tel" autocomplete="tel" maxlength="40"></label>
+            <div class="fw-row fw-row-town">
+              <label class="fw-field">Town you live in<input name="town" autocomplete="address-level2" maxlength="120" required="required"></label>
+              <label class="fw-field">State<input name="state" autocomplete="address-level1" maxlength="40" required="required" placeholder="MA"></label>
+            </div>
+          </fieldset>
+
+          <fieldset>
+            <legend>The laptop</legend>
+            <p class="fw-question" id="l-recipient-label">Who is it for?</p>
+            <div class="fw-choices" role="radiogroup" data-labelledby="l-recipient-label">
+              <label class="fw-choice"><input type="radio" name="recipient" value="me" required="required"><span>Me</span></label>
+              <label class="fw-choice"><input type="radio" name="recipient" value="household"><span>Someone in my household</span></label>
+              <label class="fw-choice"><input type="radio" name="recipient" value="other"><span>Someone else</span></label>
+            </div>
+            <p class="fw-question" id="l-computer-label">Is there a computer they can use now?</p>
+            <div class="fw-choices" role="radiogroup" data-labelledby="l-computer-label">
+              <label class="fw-choice"><input type="radio" name="computer" value="none" required="required"><span>No</span></label>
+              <label class="fw-choice"><input type="radio" name="computer" value="limited"><span>Shared, or not working well</span></label>
+              <label class="fw-choice"><input type="radio" name="computer" value="yes"><span>Yes</span></label>
+            </div>
+            <p class="fw-question" id="l-uses-label">What is it for? Choose all that fit.</p>
+            <div class="laptop-uses" role="group" data-labelledby="l-uses-label">
+              <label class="fw-check"><input type="checkbox" name="uses" value="school"><span>School, classes or training</span></label>
+              <label class="fw-check"><input type="checkbox" name="uses" value="jobs"><span>Job search or remote work</span></label>
+              <label class="fw-check"><input type="checkbox" name="uses" value="everyday"><span>Everyday tasks, like email and online forms</span></label>
+              <label class="fw-check"><input type="checkbox" name="uses" value="other"><span>Something else</span></label>
+            </div>
+            <label class="fw-field">Is there a date you need it by? <span class="fw-optional">optional</span><input name="neededBy" maxlength="120"></label>
+            <label class="fw-field">Anything that helps us find the right one? <span class="fw-optional">optional</span>
+              <span class="fw-hint" id="l-notes-help">For example, a program it has to run, or a camera for video calls.</span>
+              <textarea name="notes" rows="4" maxlength="1500"></textarea>
+            </label>
+          </fieldset>
+
+          <fieldset>
+            <legend>Before you send</legend>
+            <label class="fw-check"><input type="checkbox" name="understands" value="yes" required="required"><span>I understand that sending a request does not guarantee a laptop.</span></label>
+          </fieldset>
+
+          <div class="laptop-trap" aria-hidden="true">
+            <label>Leave this field empty<input name="website" tabindex="-1" autocomplete="off"></label>
+          </div>
+
+          <button class="fw-btn fw-submit" type="submit" disabled="disabled">Send request</button>
+          <p id="laptop-status" role="status"></p>
+          <noscript>Enable JavaScript to send your request, or email contact@techawarenessma.com.</noscript>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <div class="involved-footer">
+    <dc-import name="SiteFooter" hint-size="100%,640px"></dc-import>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{}">
+class Component extends DCLogic {
+  renderVals() {
+    return {};
+  }
+}
+</script>
+</body>
+</html>
