@@ -2,6 +2,7 @@
   "redirects": [
     { "source": "/fellowship", "destination": "/Fellowship.dc.html", "permanent": false },
     { "source": "/apply", "destination": "/Fellowship.dc.html#application", "permanent": false },
-    { "source": "/laptop", "destination": "/LaptopRequest.dc.html", "permanent": false }
+    { "source": "/laptop", "destination": "/LaptopRequest.dc.html", "permanent": false },
+    { "source": "/volunteer", "destination": "/Volunteer.dc.html", "permanent": false }
   ]
 }

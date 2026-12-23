@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+  <link rel="stylesheet" href="fellowship.css">
+  <link rel="stylesheet" href="volunteer.css">
+  <script src="volunteer.js" defer></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+  <title>Volunteer application | Tech Awareness Association</title>
+  <meta name="description" content="Teens: apply to volunteer with Tech Awareness Association and help people at the library with their devices.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    html,body{margin:0;padding:0;background:#F8F3F1;color:#2C3E50;font-family:'Poppins',sans-serif;}
+    a{color:#2C3E50;text-decoration:none;}
+    a:hover{color:#D22B42;}
+    ::selection{background:#FAC206;color:#181818;}
+    :focus-visible{outline:2px solid #0B7DA8;outline-offset:2px;}
+  </style>
+<link rel="stylesheet" href="get-involved.css">
+</helmet>
+
+<div class="involved-shell fw volunteer-page">
+  <div class="involved-nav">
+    <dc-import name="SiteNav" active="involved" hint-size="100%,84px"></dc-import>
+  </div>
+
+  <main>
+    <section id="application" class="fw-apply" aria-labelledby="volunteer-title">
+      <div class="fw-apply-inner">
+        <div class="fw-apply-guide">
+          <p class="fw-kicker fw-kicker-light">For teens, ages 13 to 19</p>
+          <h1 id="volunteer-title" class="fw-display">Volunteer with us<span class="fw-dot fw-dot-yellow">.</span></h1>
+          <p>Help people of all ages use, protect and repair their devices at the library. We pick volunteers from these applications and train the ones we choose.</p>
+          <h3>What to know first</h3>
+          <ul>
+            <li>Applying does not guarantee a spot.</li>
+            <li>You need two references. Ask them before you add their details.</li>
+            <li>If you are under 18, tell a parent or guardian that you are applying. Sending this form is not their permission. We ask them directly before you start.</li>
+            <li>We follow up by email.</li>
+          </ul>
+          <h3>Who reads this</h3>
+          <p class="fw-small">Applications are stored privately. Tech Awareness Association’s executive director reads them, with the team leads who help choose volunteers. We use your answers only to review your application and to contact you, your references and your parent or guardian about it. Please leave out home addresses, ID numbers and medical details. Questions? <a href="mailto:contact@techawarenessma.com?subject=Volunteer%20application%20question">contact@techawarenessma.com</a>. See our <a href="Privacy.dc.html">privacy policy</a>.</p>
+        </div>
+
+        <form id="volunteer-form" class="fw-form" action="/api/volunteer" method="post" aria-labelledby="volunteer-form-title">
+          <div class="fw-form-head">
+            <h2 id="volunteer-form-title" class="volunteer-form-title">Your application</h2>
+            <p>All fields are required.</p>
+          </div>
+
+          <fieldset>
+            <legend>About you</legend>
+            <label class="fw-field">Full name<input name="fullName" autocomplete="name" maxlength="160" required="required"></label>
+            <label class="fw-field">Email address<input name="email" type="email" autocomplete="email" maxlength="254" required="required"></label>
+            <div class="fw-row fw-row-age">
+              <label class="fw-field">Age
+                <select name="age" required="required">
+                  <option value="">Choose</option>
+                  <option value="13">13</option>
+                  <option value="14">14</option>
+                  <option value="15">15</option>
+                  <option value="16">16</option>
+                  <option value="17">17</option>
+                  <option value="18">18</option>
+                  <option value="19">19</option>
+                </select>
+              </label>
+              <label class="fw-field">School<input name="school" maxlength="160" required="required"></label>
+            </div>
+          </fieldset>
+
+          <fieldset data-guardian="">
+            <legend>Parent or guardian</legend>
+            <p class="fw-hint" id="v-guardian-help">Needed if you are under 18. We only contact them about your volunteering.</p>
+            <div class="fw-row">
+              <label class="fw-field">Their name<input name="guardianName" maxlength="160"></label>
+              <label class="fw-field">Their email<input name="guardianEmail" type="email" maxlength="254"></label>
+            </div>
+          </fieldset>
+
+          <fieldset>
+            <legend>Volunteering</legend>
+            <label class="fw-field">Which library or town are you applying for?
+              <span class="fw-hint" id="v-location-help">Shrewsbury Public Library is our active location. You can name another library or town, but we may not have a program there yet.</span>
+              <input name="location" maxlength="200" required="required">
+            </label>
+            <label class="fw-field">Why do you want to volunteer?
+              <span class="fw-hint" id="v-why-help">One paragraph is enough.</span>
+              <textarea name="why" rows="6" maxlength="3000" required="required"></textarea>
+            </label>
+          </fieldset>
+
+          <fieldset>
+            <legend>Two references</legend>
+            <p class="fw-hint">People who know you well, like a teacher, coach or employer.</p>
+            <p class="volunteer-ref">First reference</p>
+            <div class="fw-row">
+              <label class="fw-field">Name<input name="ref1Name" maxlength="160" required="required"></label>
+              <label class="fw-field">How they know you<input name="ref1Relationship" maxlength="160" required="required"></label>
+            </div>
+            <label class="fw-field">Email or phone<input name="ref1Contact" maxlength="254" required="required"></label>
+            <p class="volunteer-ref">Second reference</p>
+            <div class="fw-row">
+              <label class="fw-field">Name<input name="ref2Name" maxlength="160" required="required"></label>
+              <label class="fw-field">How they know you<input name="ref2Relationship" maxlength="160" required="required"></label>
+            </div>
+            <label class="fw-field">Email or phone<input name="ref2Contact" maxlength="254" required="required"></label>
+          </fieldset>
+
+          <div class="volunteer-trap" aria-hidden="true">
+            <label>Leave this field empty<input name="website" tabindex="-1" autocomplete="off"></label>
+          </div>
+
+          <button class="fw-btn fw-submit" type="submit" disabled="disabled">Send application</button>
+          <p id="volunteer-status" role="status"></p>
+          <noscript>Enable JavaScript to send your application, or email contact@techawarenessma.com.</noscript>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <div class="involved-footer">
+    <dc-import name="SiteFooter" hint-size="100%,640px"></dc-import>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{}">
+class Component extends DCLogic {
+  renderVals() {
+    return {};
+  }
+}
+</script>
+</body>
+</html>
