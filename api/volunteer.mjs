@@ -1,9 +1,9 @@
 import { randomInt } from 'node:crypto';
 import { put } from '@vercel/blob';
 
-// Applications are saved as private text files in the "taa-volunteers" Vercel Blob store,
-// kept apart from the laptop requests. Never log answers: most applicants are minors.
-const storeId = 'store_bICkD4FxIDqLiz9a';
+// Applications are saved as private text files in the "volunteer-applications" folder of the
+// private "taa-laptop-requests" Vercel Blob store. Laptop requests use the "requests" folder.
+// Never log answers: most applicants are minors.
 const required = {
   fullName: 160,
   email: 254,
@@ -33,19 +33,6 @@ function makeReference() {
   return Array.from({ length: 8 }, () => letters[randomInt(letters.length)]).join('');
 }
 
-async function save(request, pathname, record) {
-  // Passed explicitly so a missing token fails here instead of falling back to the laptop store.
-  const oidcToken = request.headers.get('x-vercel-oidc-token');
-  if (!oidcToken) throw new Error('no OIDC token');
-  await put(pathname, record, {
-    access: 'private',
-    contentType: 'text/plain; charset=utf-8',
-    oidcToken,
-    storeId,
-    abortSignal: AbortSignal.timeout(10000),
-  });
-}
-
 // Tells TAA an application is waiting. Holds no answers. Best effort: the application is already saved.
 async function notify(reference) {
   const apiKey = process.env.RESEND_API_KEY;
@@ -58,7 +45,7 @@ async function notify(reference) {
         from: 'contact@techawarenessma.com',
         to: ['contact@techawarenessma.com'],
         subject: `New volunteer application ${reference}`,
-        text: `Volunteer application ${reference} is saved in Vercel: Storage, taa-volunteers, applications folder.`,
+        text: `Volunteer application ${reference} is saved in Vercel: Storage, taa-laptop-requests, volunteer-applications folder.`,
       }),
       signal: AbortSignal.timeout(5000),
     });
@@ -131,9 +118,13 @@ export default {
 
     try {
       const day = now.toLocaleDateString('en-CA', { timeZone: 'America/New_York' });
-      await save(request, `applications/${day}-${reference}.txt`, record);
+      await put(`volunteer-applications/${day}-${reference}.txt`, record, {
+        access: 'private',
+        contentType: 'text/plain; charset=utf-8',
+        abortSignal: AbortSignal.timeout(10000),
+      });
     } catch (error) {
-      console.error(`volunteer: save failed: ${error?.name ?? 'unknown error'}: ${error?.message ?? ''}`);
+      console.error(`volunteer: save failed: ${error?.name ?? 'unknown error'}`);
       return Response.json({ error: 'Your application could not be saved.' }, { status: 502 });
     }
     console.log(`volunteer: saved ${reference}`);
