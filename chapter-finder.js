@@ -4,7 +4,7 @@
   const routerUrl = 'https://router.project-osrm.org/table/v1/driving/';
   const nearbyDriveSeconds = 20 * 60;
   const chapters = [
-    { id: 'shrewsbury', venue: 'Shrewsbury Public Library', address: '609 Main Street, Shrewsbury, MA 01545', coordinates: [-71.7127268, 42.2970212], schedule: 'Tuesdays, 7:30–8:30 PM' },
+    { id: 'shrewsbury', venue: 'Shrewsbury Public Library', address: '609 Main Street, Shrewsbury, MA 01545', coordinates: [-71.7127268, 42.2970212], schedule: 'Sundays, 2:00–3:00 PM, from January 17' },
     { id: 'grafton', venue: 'Grafton Public Library', address: '35 Grafton Common, Grafton, MA 01519', coordinates: [-71.6844194, 42.2059793], schedule: 'Saturdays, 12:00–1:00 PM' },
   ];
   const addressCache = new Map();
